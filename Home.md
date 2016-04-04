@@ -46,3 +46,5 @@ part_bal runs as a Post Processing routine in emc3-eirene. Once you have a conve
      FIN
 
 # Known Issues
+
+Right now you have to manually input the number of species in the model. Will eventually fix that so it automatically writes out all species available.
