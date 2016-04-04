@@ -22,9 +22,11 @@ Post processing routine for converged EMC3-EIRENE solutions that provides partic
 
 1. Add the part_bal.f90 file to /emc3/USER/
 2. Add the following lines of code to post_user.f:
-       case(3141)
-          call part_bal (I2)
-3. Add a reference to part_bal.f90 and part_bal.o in the emc3 make file in /emc3/COMP/ . Don't forget that you'll need to add a reference to part_bal.o in # additional elements in "MD3 = " too.
+
+>     case(3141)
+>          call part_bal (I2)
+
+3. Add a reference to part_bal.f90 and part_bal.o in the emc3 make file in /emc3/COMP/ . Don't forget that you'll need to add a reference to part_bal.o in "# additional elements" in "MD3 = " too.
 4. Recompile emc3.
 5. Celebrate.
 
