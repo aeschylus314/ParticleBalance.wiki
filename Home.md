@@ -7,6 +7,7 @@ Post processing routine for converged EMC3-EIRENE solutions that provides partic
 # Current Features
 
 * Provides the total number of plasma particles in the modeled domain for each species being modeled.
+* Provides the total volume source in Amps for the bulk species.
 
 # Planned Features
 
