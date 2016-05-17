@@ -6,13 +6,11 @@ Post processing routine for converged EMC3-EIRENE solutions that provides partic
 
 # Current Features
 
-* Provides the total number of plasma particles in the modeled domain for each species being modeled.
-* Provides the total volume source in Amps for the bulk species.
+* Provides the total number of plasma particles, recycling flux, and effective confinement time in the modeled domain by grid zone.
 
 # Planned Features
 
-* Provide total number of plasma particles in each zone of the modeling grid (confined region, SOL, PFR, etc...)
-* Provide Volume Recycling source by species, by grid zone.
+* Provide particles/flux/tau_p by species.
 * Provide Neutral Particle number for each species for each zone.
 
 # Required Packages
@@ -25,7 +23,7 @@ Post processing routine for converged EMC3-EIRENE solutions that provides partic
 2. Add the following lines of code to post_user.f:
 
 >     case(3141)
->          call part_bal (I2)
+>          call part_bal (I2, I3)
 
 3. Add a reference to part_bal.f90 and part_bal.o in the emc3 make file in /emc3/COMP/ . Don't forget that you'll need to add a reference to part_bal.o in "# additional elements" in "MD3 = " too.
 4. Recompile emc3.
@@ -41,10 +39,12 @@ part_bal runs as a Post Processing routine in emc3-eirene. Once you have a conve
      * SUB. ITER  TRANSPORT 
      1     1                 ! interations, calculations included
      POST_PROCESSING
-     -3141  2 0 0 !I1=-3141 calls part_bal, I2=2 means 2 species
+     -3141  1 3 0 !I1=-3141 calls part_bal, I2=2 means 2 species
      0 0 0 0
      END
      FIN
+
+The "3" in the first input line is the number of zones in your modeled domain. For example, a lower single null configuration has 3 zones, labeled 0, 1, and 2. The code will provide outputs with the same naming convention as FLARE produces grids, but don't use the last zone # (ie. 2 for LSN, 5 for DDN, etc...), instead use the total zone # (3 for LSN, 6 for DDN, 18 for 3 toroidal zones of DDN, etc....)
 
 # Known Issues
 
